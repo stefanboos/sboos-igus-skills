@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "lastScanned": 1794069364020,
+  "lastScanned": 1796875326109,
   "projectRoot": "/home/galadriel/Documents/Cline/skill-factory",
   "techStack": {
     "languages": [],
@@ -29,7 +29,7 @@
       "scripts"
     ],
     "gitBranches": {
-      "defaultBranch": "main",
+      "defaultBranch": "fork",
       "branchingStrategy": null
     }
   },
@@ -38,11 +38,12 @@
     "docs": {
       "path": "docs",
       "purpose": "Documentation",
-      "fileCount": 4,
-      "lastAccessed": 1794069364008,
+      "fileCount": 5,
+      "lastAccessed": 1796875326095,
       "keyFiles": [
         "create_evals-process.md",
         "create_new_skill-process.md",
+        "install-with-skill-manager.md",
         "map.md",
         "project.md"
       ]
@@ -51,14 +52,21 @@
       "path": "output_skills",
       "purpose": null,
       "fileCount": 0,
-      "lastAccessed": 1794069364009,
+      "lastAccessed": 1796875326100,
+      "keyFiles": []
+    },
+    "playground": {
+      "path": "playground",
+      "purpose": null,
+      "fileCount": 0,
+      "lastAccessed": 1796875326101,
       "keyFiles": []
     },
     "scripts": {
       "path": "scripts",
       "purpose": "Build/utility scripts",
       "fileCount": 9,
-      "lastAccessed": 1794069364010,
+      "lastAccessed": 1796875326104,
       "keyFiles": [
         "export-refactoring-attempt",
         "fetch_anthropic_skill_docs.py",
