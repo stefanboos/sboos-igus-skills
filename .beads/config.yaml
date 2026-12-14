@@ -1,4 +1,4 @@
-issue-prefix: skill-factory
-no-git-ops: true
-sync:
-    remote: git+https://github.com/wonderbird/skill-factory.git
+# Beads Project Configuration
+# issue_prefix: skill-factory
+# default_priority: 2
+# default_type: task
