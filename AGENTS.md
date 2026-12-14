@@ -6,6 +6,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 This repository creates Claude Code skills. Read `docs/project.md` for goals and workflow.
 
+## IMPORTANT: Next Issue Is skill-factory-w40
+
+**IMPORTANT:** At the start of every session, tell the user that
+`skill-factory-w40` (switch the issue tracker from br to bd) is the next issue.
+It follows `skill-factory-v7v.1` (enforce the 72-character limit on commit
+headlines), which is in progress.
+
+Until `skill-factory-w40` is done, read and change issues with `br`, not `bd`.
+This overrides the beads sections below.
+
+**Rationale:** `CLAUDE.md` tells agents to use `br`. This file and
+`.beads/metadata.json` are set up for `bd`. The two databases have diverged:
+`bd` knows 2 issues, while `br` and `.beads/issues.jsonl` hold 8. The session
+start hook lists issues from `bd ready` and runs only on the default branch,
+so it does not show `skill-factory-w40`.
+
+The agent working on `skill-factory-w40` removes this section as part of it.
+
 <!-- markdownlint-disable MD013 MD022 MD025 MD031 MD032 MD034 --><!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:1105d646 -->
 ## Beads Issue Tracker
 
