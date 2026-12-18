@@ -1,3 +1,16 @@
+---
+name: task-tracking-bd
+description: >
+  Issue tracking with bd (beads): find ready work, then create, claim, link and
+  close issues. Use in a repository that tracks issues with bd: before running
+  any bd command, when work is planned, started, discovered or finished, and
+  when a session ends.
+---
+
+# Task Tracking with Beads Go (bd)
+
+STARTER_CHARACTER = 📋
+
 <!-- markdownlint-disable MD013 MD022 MD025 MD031 MD032 MD034 -->
 <!-- BEGIN BEADS INTEGRATION v:1 profile:full hash:9c890b20 -->
 ## Issue Tracking with bd (beads)
@@ -317,7 +330,7 @@ finding bodies.
 
 ## Beads: Issue Types and Dependency Rules
 
-### Issue Types
+### Choosing an Issue Type
 
 Built-in types and when to use each:
 
