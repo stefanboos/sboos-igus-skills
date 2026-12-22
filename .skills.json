@@ -26,14 +26,6 @@
       "scope": "project"
     },
     {
-      "name": "flow-consultant",
-      "tools": [
-        "cc",
-        "codex"
-      ],
-      "scope": "project"
-    },
-    {
       "name": "format-markdown",
       "tools": [
         "cc",
