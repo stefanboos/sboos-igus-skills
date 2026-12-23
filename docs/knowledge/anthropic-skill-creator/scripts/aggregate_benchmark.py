@@ -227,6 +227,28 @@ def aggregate_results(results: dict) -> dict:
     return run_summary
 
 
+def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
+    """Smallest number of graded runs per eval, for each configuration.
+
+    A number when all configurations agree, otherwise e.g.
+    "12 with_skill / 5 without_skill". The smallest count never overstates
+    how many runs back the numbers.
+    """
+    counts = {}
+    for config, config_results in results.items():
+        per_eval = {eval_id: 0 for eval_id in eval_ids}
+        for r in config_results:
+            per_eval[r["eval_id"]] += 1
+        most = max(per_eval.values())
+        fewer = [f"eval {eval_id} ({n})" for eval_id, n in per_eval.items() if n < most]
+        if fewer:
+            print(f"Warning: {config} has fewer runs in {', '.join(fewer)} than in other evals ({most})")
+        counts[config] = min(per_eval.values())
+    if len(set(counts.values())) <= 1:
+        return next(iter(counts.values()), 0)
+    return " / ".join(f"{n} {config}" for config, n in counts.items())
+
+
 def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "") -> dict:
     """
     Generate complete benchmark.json from run results.
@@ -271,7 +293,7 @@ def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: st
             "analyzer_model": "<model-name>",
             "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evals_run": eval_ids,
-            "runs_per_configuration": 3
+            "runs_per_configuration": runs_per_configuration(results, eval_ids)
         },
         "runs": runs,
         "run_summary": run_summary,
