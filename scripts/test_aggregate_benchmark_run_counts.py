@@ -87,6 +87,17 @@ def test_ungraded_runs_do_not_count(tmp_path):
     assert runs == 2
 
 
+def test_no_graded_runs_report_zero(tmp_path):
+    write_run(tmp_path, 1, "with_skill", 1, graded=False)
+    write_run(tmp_path, 1, "without_skill", 1, graded=False)
+    runs, _, stdout = aggregate(tmp_path)
+    assert runs == 0
+    assert warnings(stdout) == [
+        f"Warning: grading.json not found in {tmp_path}/eval-1/{config}/run-1"
+        for config in ("with_skill", "without_skill")
+    ]
+
+
 def test_differing_evals_report_smallest_count_and_warn(tmp_path):
     write_workspace(tmp_path, {
         1: {"with_skill": 3, "without_skill": 2},

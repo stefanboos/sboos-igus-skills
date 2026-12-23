@@ -237,7 +237,7 @@ def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
     for config, runs in results.items():
         run_count_by_eval = count_runs_by_eval(runs, eval_ids)
         warn_about_uneven_evals(config, run_count_by_eval)
-        smallest_count_by_config[config] = min(run_count_by_eval.values())
+        smallest_count_by_config[config] = min(run_count_by_eval.values(), default=0)
     return format_run_counts(smallest_count_by_config)
 
 
@@ -250,7 +250,7 @@ def count_runs_by_eval(runs: list, eval_ids: list) -> dict:
 
 
 def warn_about_uneven_evals(config: str, run_count_by_eval: dict) -> None:
-    largest_count = max(run_count_by_eval.values())
+    largest_count = max(run_count_by_eval.values(), default=0)
     evals_with_fewer = [
         f"eval {eval_id} ({count})"
         for eval_id, count in run_count_by_eval.items()
@@ -263,7 +263,7 @@ def warn_about_uneven_evals(config: str, run_count_by_eval: dict) -> None:
 
 def format_run_counts(smallest_count_by_config: dict) -> int | str:
     if not smallest_count_by_config:
-        return 0  # no graded runs at all
+        return 0  # no configurations found
 
     distinct_counts = set(smallest_count_by_config.values())
     if len(distinct_counts) == 1:
