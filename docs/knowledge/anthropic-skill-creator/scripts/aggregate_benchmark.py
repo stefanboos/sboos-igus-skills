@@ -228,25 +228,51 @@ def aggregate_results(results: dict) -> dict:
 
 
 def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
-    """Smallest number of graded runs per eval, for each configuration.
+    """How many graded runs back the benchmark numbers.
 
-    A number when all configurations agree, otherwise e.g.
-    "12 with_skill / 5 without_skill". The smallest count never overstates
-    how many runs back the numbers.
+    Upstream hardcodes 3. This reports the smallest count per eval for each
+    configuration, so it never overstates, and warns about uneven evals.
     """
-    counts = {}
-    for config, config_results in results.items():
-        per_eval = {eval_id: 0 for eval_id in eval_ids}
-        for r in config_results:
-            per_eval[r["eval_id"]] += 1
-        most = max(per_eval.values())
-        fewer = [f"eval {eval_id} ({n})" for eval_id, n in per_eval.items() if n < most]
-        if fewer:
-            print(f"Warning: {config} has fewer runs in {', '.join(fewer)} than in other evals ({most})")
-        counts[config] = min(per_eval.values())
-    if len(set(counts.values())) <= 1:
-        return next(iter(counts.values()), 0)
-    return " / ".join(f"{n} {config}" for config, n in counts.items())
+    smallest_count_by_config = {}
+    for config, runs in results.items():
+        run_count_by_eval = count_runs_by_eval(runs, eval_ids)
+        warn_about_uneven_evals(config, run_count_by_eval)
+        smallest_count_by_config[config] = min(run_count_by_eval.values())
+    return format_run_counts(smallest_count_by_config)
+
+
+def count_runs_by_eval(runs: list, eval_ids: list) -> dict:
+    """Graded runs per eval. An eval without runs counts as 0."""
+    run_count_by_eval = {eval_id: 0 for eval_id in eval_ids}
+    for run in runs:
+        run_count_by_eval[run["eval_id"]] += 1
+    return run_count_by_eval
+
+
+def warn_about_uneven_evals(config: str, run_count_by_eval: dict) -> None:
+    largest_count = max(run_count_by_eval.values())
+    evals_with_fewer = [
+        f"eval {eval_id} ({count})"
+        for eval_id, count in run_count_by_eval.items()
+        if count < largest_count
+    ]
+    if evals_with_fewer:
+        print(f"Warning: {config} has fewer runs in {', '.join(evals_with_fewer)} "
+              f"than in other evals ({largest_count})")
+
+
+def format_run_counts(smallest_count_by_config: dict) -> int | str:
+    if not smallest_count_by_config:
+        return 0  # no graded runs at all
+
+    distinct_counts = set(smallest_count_by_config.values())
+    if len(distinct_counts) == 1:
+        # All configurations agree: keep upstream's type, a number
+        return distinct_counts.pop()
+
+    # Configurations differ: name each count, e.g. "12 with_skill / 5 without_skill"
+    parts = [f"{count} {config}" for config, count in smallest_count_by_config.items()]
+    return " / ".join(parts)
 
 
 def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "") -> dict:
