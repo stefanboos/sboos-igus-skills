@@ -5,12 +5,16 @@
 ## Add a patch
 
 1. Write an acceptance test `scripts/test_<topic>.py` that runs the vendored file as a user would. It must fail before the fix. Example: `scripts/test_aggregate_benchmark_tokens.py`.
-2. Add `scripts/patch_<topic>.py`. Its docstring explains what upstream does wrong and when the patch can go. It defines the target path, `UPSTREAM_BLOCK` and `PATCHED_BLOCK`, and calls `vendored_patch.main(...)`. Example: `scripts/patch_aggregate_benchmark.py`.
+2. Add `scripts/patch_<topic>.py`. Its docstring explains what upstream does wrong and when the patch can go. It defines the target path and `BLOCKS`, a list of `(upstream, patched)` block pairs, and calls `vendored_patch.main(...)`. Example: `scripts/patch_aggregate_benchmark.py`. To fix more in a file that already has a patch script, add blocks to that script.
 3. Import the script module in `scripts/test_vendored_patch.py` and add it to `PATCH_SCRIPTS`.
 4. Add `uv run scripts/patch_<topic>.py` to `update-docs` and list the new scripts in `docs/map.md`.
 5. Run the patch script, then all tests. Commit the patched vendored file together with the scripts.
 
-`vendored_patch.py` replaces one block per file. It fails loudly and writes nothing if the file contains neither block: then upstream changed, and a human decides whether the fix is still needed.
+`vendored_patch.py` replaces each upstream block with its patched block. It fails loudly and writes nothing if the file contains neither the upstream nor the patched version of a block, or an upstream block more than once: then upstream changed, and a human decides whether the fix is still needed. Keep blocks small so unrelated upstream edits leave them intact, but large enough to be unique in the file.
+
+## Change a patch
+
+After changing the patched text of a block, run `./update-docs`, not the patch script alone, then run all tests. `./update-docs` restores the upstream file first. The patch script alone does not recognise an older patched version: a replacing block then fails as "upstream changed". An inserting block, whose patched text contains its upstream anchor, is inserted next to the old version, and the script still reports `patched`.
 
 ## Run update-docs
 

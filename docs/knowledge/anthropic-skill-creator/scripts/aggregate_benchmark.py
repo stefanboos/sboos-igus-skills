@@ -227,6 +227,55 @@ def aggregate_results(results: dict) -> dict:
     return run_summary
 
 
+def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
+    """How many graded runs back the benchmark numbers.
+
+    Local patch (scripts/patch_aggregate_benchmark.py); upstream hardcodes 3.
+    Reports each configuration's smallest per-eval run count and warns when
+    its evals have different run counts.
+    """
+    smallest_count_by_config = {}
+    for config, runs in results.items():
+        run_count_by_eval = count_runs_by_eval(runs, eval_ids)
+        warn_about_uneven_run_counts(config, run_count_by_eval)
+        smallest_count_by_config[config] = min(run_count_by_eval.values(), default=0)
+    return format_run_counts(smallest_count_by_config)
+
+
+def count_runs_by_eval(runs: list, eval_ids: list) -> dict:
+    """Graded runs per eval. An eval without runs counts as 0."""
+    run_count_by_eval = {eval_id: 0 for eval_id in eval_ids}
+    for run in runs:
+        run_count_by_eval[run["eval_id"]] += 1
+    return run_count_by_eval
+
+
+def warn_about_uneven_run_counts(config: str, run_count_by_eval: dict) -> None:
+    largest_count = max(run_count_by_eval.values(), default=0)
+    evals_with_fewer = [
+        f"eval {eval_id} ({count})"
+        for eval_id, count in run_count_by_eval.items()
+        if count < largest_count
+    ]
+    if evals_with_fewer:
+        print(f"Warning: {config} has fewer runs in {', '.join(evals_with_fewer)} "
+              f"than in other evals ({largest_count})")
+
+
+def format_run_counts(smallest_count_by_config: dict) -> int | str:
+    if not smallest_count_by_config:
+        return 0  # no configurations found
+
+    distinct_counts = set(smallest_count_by_config.values())
+    if len(distinct_counts) == 1:
+        # All configurations have the same count: keep upstream's type, a number
+        return distinct_counts.pop()
+
+    # Counts differ: name each count, e.g. "12 with_skill / 5 without_skill"
+    parts = [f"{count} {config}" for config, count in smallest_count_by_config.items()]
+    return " / ".join(parts)
+
+
 def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "") -> dict:
     """
     Generate complete benchmark.json from run results.
@@ -271,7 +320,7 @@ def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: st
             "analyzer_model": "<model-name>",
             "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evals_run": eval_ids,
-            "runs_per_configuration": 3
+            "runs_per_configuration": runs_per_configuration(results, eval_ids)
         },
         "runs": runs,
         "run_summary": run_summary,

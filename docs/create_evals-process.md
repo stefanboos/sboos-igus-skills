@@ -183,6 +183,8 @@ python -m scripts.aggregate_benchmark <absolute-path-to-$ITER> --skill-name {nam
 
 This writes `$ITER/benchmark.json` and `benchmark.md` with pass rate, time, and tokens per configuration (mean ± stddev) plus the delta.
 
+`runs_per_configuration` is, per configuration, the smallest number of graded runs any eval has. If the configurations' counts differ, it is a string such as `"12 with_skill / 5 without_skill"`, not the number `references/schemas.md` describes. If a configuration's evals have different counts, the script prints a warning naming the evals with fewer runs. Both come from our local patch `scripts/patch_aggregate_benchmark.py`.
+
 Then spawn an analyst agent — the "Analyzing Benchmark Results" section of `docs/knowledge/anthropic-skill-creator/agents/analyzer.md`. It reads `benchmark.json` and surfaces what the aggregates hide: assertions that pass in both configurations (non-discriminating — they measure nothing), assertions that always fail (broken or beyond capability), high-variance evals (flaky), and time/token cost versus pass-rate gain. Write its observations into the benchmark's `notes` array so they show up in the viewer's Benchmark tab.
 
 The analyst pass is where weak evals get caught. A skill that costs +180s and +24k tokens for +1% pass rate looks fine in raw outputs — only the notes make that visible.

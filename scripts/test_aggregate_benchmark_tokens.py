@@ -7,7 +7,7 @@
 
 Runs the script in docs/knowledge as a skill author would. Fails when the
 vendored copy lacks the local token fix, e.g. after a re-fetch from upstream
-without re-running ./update-docs.
+that skipped the patch scripts.
 """
 
 import json

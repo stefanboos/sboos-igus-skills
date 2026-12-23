@@ -13,10 +13,11 @@ skill-factory/
 │   ├── next_iteration.py               # Mint fresh iteration-N dir in an eval workspace
 │   ├── test_next_iteration.py          # Tests for next_iteration.py
 │   ├── patch_eval_viewer.py            # Re-apply local viewer fix (inline text for extensionless outputs) after update-docs
-│   ├── patch_aggregate_benchmark.py    # Re-apply local benchmark fix (tokens from timing.json) after update-docs
+│   ├── patch_aggregate_benchmark.py    # Re-apply local benchmark fixes (tokens from timing.json, real run counts) after update-docs
 │   ├── vendored_patch.py               # Shared logic of the patch_*.py scripts
 │   ├── test_vendored_patch.py          # Tests for vendored_patch.py and the patch_*.py scripts
 │   ├── test_aggregate_benchmark_tokens.py # Acceptance test: vendored aggregate_benchmark.py reports token usage
+│   ├── test_aggregate_benchmark_run_counts.py # Acceptance test: vendored aggregate_benchmark.py reports real run counts
 │   └── export-refactoring-attempt      # Export a refactoring attempt for review
 ├── docs/                               # All knowledge about creating skills
 │   ├── knowledge/
