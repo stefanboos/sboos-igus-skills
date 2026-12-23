@@ -13,9 +13,9 @@ skill-factory/
 │   ├── next_iteration.py               # Mint fresh iteration-N dir in an eval workspace
 │   ├── test_next_iteration.py          # Tests for next_iteration.py
 │   ├── patch_eval_viewer.py            # Re-apply local viewer fix (inline text for extensionless outputs) after update-docs
-│   ├── test_patch_eval_viewer.py       # Tests for patch_eval_viewer.py
 │   ├── patch_aggregate_benchmark.py    # Re-apply local benchmark fix (tokens from timing.json) after update-docs
-│   ├── test_patch_aggregate_benchmark.py  # Tests for patch_aggregate_benchmark.py
+│   ├── vendored_patch.py               # Shared logic of the patch_*.py scripts
+│   ├── test_vendored_patch.py          # Tests for vendored_patch.py and the patch_*.py scripts
 │   ├── test_aggregate_benchmark_tokens.py # Acceptance test: vendored aggregate_benchmark.py reports token usage
 │   └── export-refactoring-attempt      # Export a refactoring attempt for review
 ├── docs/                               # All knowledge about creating skills
