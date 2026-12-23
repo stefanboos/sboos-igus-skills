@@ -131,6 +131,10 @@ boundary and is a decision to take deliberately.
 to documents, e.g. revision tables, "last updated" dates, or change logs
 of a document's edits. Git is the trusted source of this information.
 
+**Short pull request descriptions**: keep pull request descriptions short
+and succinct. State the problem, the fix and how it was verified; leave out
+what the diff already makes obvious, such as file lists or trivial changes.
+
 ## Common Commands
 
 ```bash
