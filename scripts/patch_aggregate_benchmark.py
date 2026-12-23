@@ -19,6 +19,8 @@ the fix itself, if upstream fixed it) needs a human look.
 import sys
 from pathlib import Path
 
+import vendored_patch
+
 AGGREGATE_PATH = (
     Path(__file__).resolve().parent.parent
     / "docs/knowledge/anthropic-skill-creator/scripts/aggregate_benchmark.py"
@@ -44,34 +46,7 @@ PATCHED_BLOCK = '''                # Tokens exist only in timing.json, so read i
 '''
 
 
-class PatchTargetChanged(Exception):
-    """Upstream's timing block no longer matches what this patch expects."""
-
-
-def apply_token_patch(aggregate_path: Path) -> str:
-    content = aggregate_path.read_text()
-    if PATCHED_BLOCK in content:
-        return "already patched"
-    if UPSTREAM_BLOCK not in content:
-        raise PatchTargetChanged(
-            f"{aggregate_path} has neither the upstream nor the patched timing block. "
-            "Upstream changed — review whether the token fix is still needed "
-            "and update patch_aggregate_benchmark.py."
-        )
-    aggregate_path.write_text(content.replace(UPSTREAM_BLOCK, PATCHED_BLOCK))
-    return "patched"
-
-
-def main(argv: list[str]) -> int:
-    aggregate_path = Path(argv[1]) if len(argv) > 1 else AGGREGATE_PATH
-    try:
-        result = apply_token_patch(aggregate_path)
-    except PatchTargetChanged as e:
-        print(f"ERROR: {e}", file=sys.stderr)
-        return 1
-    print(f"aggregate_benchmark token fix: {result}")
-    return 0
-
-
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv))
+    raise SystemExit(
+        vendored_patch.main(sys.argv, "aggregate_benchmark token fix", AGGREGATE_PATH, UPSTREAM_BLOCK, PATCHED_BLOCK)
+    )
