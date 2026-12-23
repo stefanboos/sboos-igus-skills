@@ -29,6 +29,11 @@ This repository creates Claude Code skills. Read `docs/project.md` for goals and
   result.
 - **Hidden files**: the LS tool does not show hidden files; use
   `ls -la <path>` via Bash to check for hidden files or directories.
+- **Open vim buffers**: the user reviews and edits files in vim while you
+  work. Before editing or committing a file, run `vim -r` in the file's
+  directory; it lists the swap files there. If the file's entry shows
+  `modified: YES`, stop and ask the user, because the buffer holds unsaved
+  edits.
 
 ## Mandatory skill invocations
 
