@@ -19,8 +19,7 @@ This keeps context lean while making rich knowledge available on demand.
 
 ## Prerequisites
 
-- [uv](https://docs.astral.sh/uv/getting-started/installation/) runs
-  `./update-docs` and the scripts in `scripts/`.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) runs `./update-docs` and the scripts in `scripts/`.
 
 ## Quick Start
 
