@@ -10,11 +10,11 @@
 4. Add `uv run scripts/patch_<topic>.py` to `update-docs` and list the new scripts in `docs/map.md`.
 5. Run the patch script, then all tests. Commit the patched vendored file together with the scripts.
 
-`vendored_patch.py` replaces each upstream block with its patched block. It fails loudly and writes nothing if the file contains a block in neither version, or an upstream block more than once: then upstream changed, and a human decides whether the fix is still needed. Keep blocks small, so that unrelated upstream edits do not break them, but unique in the file.
+`vendored_patch.py` replaces each upstream block with its patched block. It fails loudly and writes nothing if the file contains neither the upstream nor the patched version of a block, or an upstream block more than once: then upstream changed, and a human decides whether the fix is still needed. Keep blocks small so unrelated upstream edits leave them intact, but large enough to be unique in the file.
 
 ## Change a patch
 
-After changing the patched text of a block, run `./update-docs` instead of the patch script alone, then run all tests. The patch script does not recognise an older patched version of a block. If the block inserts code after an anchor, its patched text contains the upstream block: the script then inserts the new version, keeps the old one and reports `patched`. `./update-docs` restores the upstream file first.
+After changing the patched text of a block, run `./update-docs`, not the patch script alone, then run all tests. `./update-docs` restores the upstream file first. The patch script alone does not recognise an older patched version: a replacing block then fails as "upstream changed". An inserting block, whose patched text contains its upstream anchor, is inserted next to the old version, and the script still reports `patched`.
 
 ## Run update-docs
 

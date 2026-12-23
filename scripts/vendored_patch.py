@@ -24,9 +24,10 @@ def apply_patch(path: Path, blocks: list[tuple[str, str]]) -> str:
         first_line = upstream_block.strip().splitlines()[0]
         if upstream_block not in content:
             raise PatchTargetChanged(
-                f"{path} has neither the upstream nor the patched block "
-                f"starting with {first_line!r}. Upstream changed — review "
-                "whether the fix is still needed and update the patch script."
+                f"{path} has neither the upstream nor the patched version of "
+                f"the block whose upstream text starts with {first_line!r}. "
+                "Upstream changed — review whether the fix is still needed "
+                "and update the patch script."
             )
         occurrences = content.count(upstream_block)
         if occurrences > 1:

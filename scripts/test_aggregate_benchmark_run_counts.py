@@ -7,7 +7,7 @@
 
 Runs the script in docs/knowledge as a skill author would. Fails when the
 vendored copy lacks the local run-count fix, e.g. after a re-fetch from
-upstream without re-running ./update-docs.
+upstream that skipped the patch scripts.
 """
 
 import json
@@ -69,7 +69,7 @@ def test_equal_counts_are_a_number(tmp_path):
     assert "(2 runs each per configuration)" in markdown
 
 
-def test_differing_configurations_name_each_count(tmp_path):
+def test_configurations_with_different_counts_name_each_count(tmp_path):
     """The eval process allows fewer baseline runs than with-skill runs."""
     write_workspace(tmp_path, {
         1: {"with_skill": 3, "without_skill": 1},
@@ -98,7 +98,7 @@ def test_no_graded_runs_report_zero(tmp_path):
     ]
 
 
-def test_differing_evals_report_smallest_count_and_warn(tmp_path):
+def test_uneven_run_counts_across_evals_report_smallest_and_warn(tmp_path):
     write_workspace(tmp_path, {
         1: {"with_skill": 3, "without_skill": 2},
         2: {"with_skill": 2, "without_skill": 2},
@@ -133,7 +133,7 @@ def test_viewer_shows_the_run_counts(tmp_path):
     embedded = re.search(r"const EMBEDDED_DATA = (\{.*\});", html_path.read_text())
     metadata = json.loads(embedded.group(1))["benchmark"]["metadata"]
     assert metadata["runs_per_configuration"] == "3 with_skill / 1 without_skill"
-    # The viewer prints the value unchanged, so a string reads as it is
+    # The viewer prints the value as is, so a string needs no viewer patch
     assert 'html += (metadata.runs_per_configuration || "?") + " runs per configuration";' in (
         VIEWER_TEMPLATE.read_text()
     )

@@ -22,7 +22,7 @@ OTHER_UPSTREAM_BLOCK = "    other_upstream_code()\n"
 OTHER_PATCHED_BLOCK = "    other_patched_code()\n"
 CHANGED_UPSTREAM = "    something_new_from_upstream()\n"
 
-BLOCKS = [(UPSTREAM_BLOCK, PATCHED_BLOCK)]
+ONE_BLOCK = [(UPSTREAM_BLOCK, PATCHED_BLOCK)]
 TWO_BLOCKS = [(UPSTREAM_BLOCK, PATCHED_BLOCK), (OTHER_UPSTREAM_BLOCK, OTHER_PATCHED_BLOCK)]
 
 PATCH_SCRIPTS = [patch_eval_viewer, patch_aggregate_benchmark]
@@ -45,7 +45,7 @@ def run_cli(script_module, path):
 
 def test_patches_upstream_content(tmp_path):
     path = vendored_file(tmp_path, UPSTREAM_BLOCK)
-    assert apply_patch(path, BLOCKS) == "patched"
+    assert apply_patch(path, ONE_BLOCK) == "patched"
     content = path.read_text()
     assert PATCHED_BLOCK in content
     assert UPSTREAM_BLOCK not in content
@@ -53,9 +53,9 @@ def test_patches_upstream_content(tmp_path):
 
 def test_second_run_is_a_no_op(tmp_path):
     path = vendored_file(tmp_path, UPSTREAM_BLOCK)
-    apply_patch(path, BLOCKS)
+    apply_patch(path, ONE_BLOCK)
     before = path.read_text()
-    assert apply_patch(path, BLOCKS) == "already patched"
+    assert apply_patch(path, ONE_BLOCK) == "already patched"
     assert path.read_text() == before
 
 
@@ -63,7 +63,7 @@ def test_unrecognized_content_raises_and_writes_nothing(tmp_path):
     path = vendored_file(tmp_path, CHANGED_UPSTREAM)
     before = path.read_text()
     with pytest.raises(PatchTargetChanged):
-        apply_patch(path, BLOCKS)
+        apply_patch(path, ONE_BLOCK)
     assert path.read_text() == before
 
 
@@ -100,7 +100,7 @@ def test_ambiguous_upstream_block_writes_nothing(tmp_path):
     path = vendored_file(tmp_path, UPSTREAM_BLOCK + UPSTREAM_BLOCK)
     before = path.read_text()
     with pytest.raises(PatchTargetChanged, match="2 times"):
-        apply_patch(path, BLOCKS)
+        apply_patch(path, ONE_BLOCK)
     assert path.read_text() == before
 
 

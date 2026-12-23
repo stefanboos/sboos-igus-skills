@@ -12,16 +12,16 @@ not token usage. This patch always reads tokens from timing.json and keeps
 upstream's time source (grading.json first, then timing.json).
 
 Run counts: upstream hardcodes runs_per_configuration to 3. This patch
-counts the graded runs per eval for each configuration and reports the
-smallest count, so the report never overstates how many runs back the
-numbers. It warns when the evals of a configuration differ. If the
-configurations differ, the value is a string such as
+counts the graded runs per eval and reports each configuration's smallest
+count, so the report never overstates how many runs back the numbers. It
+warns when the evals of a configuration have different run counts. If the
+configurations' counts differ, the value is a string such as
 "12 with_skill / 5 without_skill", which the viewer and benchmark.md print
-as they are.
+unchanged.
 
 Runs as part of ./update-docs so the fixes survive every doc refresh.
-Fails loudly if any patched block changed shape upstream — then the patch
-(or the fix itself, if upstream fixed it) needs a human look.
+Fails loudly if upstream changed any block this script replaces — then the
+patch (or the fix itself, if upstream fixed it) needs a human look.
 """
 
 import sys
@@ -64,13 +64,14 @@ RUN_COUNTS_HELPER_PATCHED = '''    return run_summary
 def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
     """How many graded runs back the benchmark numbers.
 
-    Upstream hardcodes 3. This reports the smallest count per eval for each
-    configuration, so it never overstates, and warns about uneven evals.
+    Local patch (scripts/patch_aggregate_benchmark.py); upstream hardcodes 3.
+    Reports each configuration's smallest per-eval run count and warns when
+    its evals have different run counts.
     """
     smallest_count_by_config = {}
     for config, runs in results.items():
         run_count_by_eval = count_runs_by_eval(runs, eval_ids)
-        warn_about_uneven_evals(config, run_count_by_eval)
+        warn_about_uneven_run_counts(config, run_count_by_eval)
         smallest_count_by_config[config] = min(run_count_by_eval.values(), default=0)
     return format_run_counts(smallest_count_by_config)
 
@@ -83,7 +84,7 @@ def count_runs_by_eval(runs: list, eval_ids: list) -> dict:
     return run_count_by_eval
 
 
-def warn_about_uneven_evals(config: str, run_count_by_eval: dict) -> None:
+def warn_about_uneven_run_counts(config: str, run_count_by_eval: dict) -> None:
     largest_count = max(run_count_by_eval.values(), default=0)
     evals_with_fewer = [
         f"eval {eval_id} ({count})"
@@ -101,10 +102,10 @@ def format_run_counts(smallest_count_by_config: dict) -> int | str:
 
     distinct_counts = set(smallest_count_by_config.values())
     if len(distinct_counts) == 1:
-        # All configurations agree: keep upstream's type, a number
+        # All configurations have the same count: keep upstream's type, a number
         return distinct_counts.pop()
 
-    # Configurations differ: name each count, e.g. "12 with_skill / 5 without_skill"
+    # Counts differ: name each count, e.g. "12 with_skill / 5 without_skill"
     parts = [f"{count} {config}" for config, count in smallest_count_by_config.items()]
     return " / ".join(parts)
 
