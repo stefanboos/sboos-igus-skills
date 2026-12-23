@@ -65,6 +65,11 @@ what the diff already makes obvious, such as file lists or trivial changes.
 ./update-docs    # Fetch latest Anthropic skill documentation
 ```
 
+## Vendored upstream files
+
+Never edit files under `docs/knowledge/` by hand: `./update-docs` overwrites
+them. Fix them with a patch script as described in `docs/vendored-patches.md`.
+
 ## Repository Structure
 
 See `docs/map.md` for complete structure and file descriptions.
