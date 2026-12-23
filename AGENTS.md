@@ -1,87 +1,10 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to agents when working with code in this repository.
 
 ## Purpose
 
 This repository creates Claude Code skills. Read `docs/project.md` for goals and workflow.
-
-## IMPORTANT: Next Issue Is skill-factory-w40
-
-**IMPORTANT:** At the start of every session, tell the user that
-`skill-factory-w40` (switch the issue tracker from br to bd) is the next issue.
-It follows `skill-factory-v7v.1` (enforce the 72-character limit on commit
-headlines), which is in progress.
-
-Until `skill-factory-w40` is done, read and change issues with `br`, not `bd`.
-
-The agent working on `skill-factory-w40` removes this section as part of it.
-
-<!-- markdownlint-disable MD013 MD022 MD025 MD031 MD032 MD034 -->
-<!-- br-agent-instructions-v1 -->
-## Beads Workflow Integration
-
-This project uses [beads_rust](https://github.com/Dicklesworthstone/beads_rust) (`br`) for issue tracking. Issues are stored in `.beads/` and tracked in git.
-
-### Essential Commands
-
-```bash
-# View ready issues (open, unblocked, not deferred)
-br ready
-
-# List and search
-br list --status=open # All open issues
-br show <id>          # Full issue details with dependencies
-br search "keyword"   # Full-text search
-
-# Create and update
-br create --title="..." --description="..." --type=task --priority=2
-br update <id> --status=in_progress
-br close <id> --reason="Completed"
-br close <id1> <id2>  # Close multiple issues at once
-
-# Sync with git
-br sync --flush-only  # Export DB to JSONL
-br sync --status      # Check sync status
-```
-
-### Workflow Pattern
-
-1. **Start**: Run `br ready` to find actionable work
-2. **Claim**: Use `br update <id> --status=in_progress`
-3. **Work**: Implement the task
-4. **Complete**: Use `br close <id>`
-5. **Sync**: Always run `br sync --flush-only` at session end
-
-### Key Concepts
-
-- **Dependencies**: Issues can block other issues. `br ready` shows only open, unblocked work.
-- **Priority**: P0=critical, P1=high, P2=medium, P3=low, P4=backlog (use numbers 0-4, not words)
-- **Types**: task, bug, feature, epic, chore, docs, question
-- **Blocking**: `br dep add <issue> <depends-on>` to add dependencies
-
-### Session Protocol
-
-**Before ending any session, run this checklist:**
-
-```bash
-git status              # Check what changed
-git add <files>         # Stage code changes
-br sync --flush-only    # Export beads changes to JSONL
-```
-
-Use the "commit" skill to commit and push, if I confirm.
-
-### Best Practices
-
-- Check `br ready` at session start to find available work
-- Update status as you work (in_progress → closed)
-- Create new issues with `br create` when you discover tasks
-- Use descriptive titles and set appropriate priority/type
-- Always sync before ending session
-
-<!-- end-br-agent-instructions -->
-<!-- markdownlint-enable MD013 MD022 MD025 MD031 MD032 MD034 -->
 
 ## Collaboration with the User
 
@@ -118,6 +41,7 @@ only the mandatory bindings are restated here.
 | `commit` | before creating any commit |
 | `fix-problem` | before fixing any unexpected obstacle |
 | `format-markdown` | at task close, after all Markdown finalized |
+| `task-tracking-bd` | before the first `bd` command of a session, and when work is planned, started, discovered, or finished, or a session ends |
 
 Skills are managed with skill-manager and listed in `.skills.json`. Their
 content lives outside this repository and is not pinned by it, so the rules

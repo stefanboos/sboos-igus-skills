@@ -32,7 +32,16 @@
         "codex"
       ],
       "scope": "project"
+    },
+    {
+      "name": "task-tracking-bd",
+      "tools": [
+        "cc",
+        "codex"
+      ],
+      "scope": "project"
     }
+
   ],
   "profiles": {}
 }
