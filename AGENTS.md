@@ -73,6 +73,21 @@ See `docs/map.md` for complete structure and file descriptions.
 
 This repository is a fork of a fork. Before carrying a change upstream or syncing `fork`, follow `docs/repositories.md`.
 
+## Branches and commits
+
+- **Branch from `origin/igus-fork`**: fetch, then branch from
+  `origin/igus-fork`, not from the local `igus-fork`; it may hold unpushed
+  commits that would end up in the pull request. Before creating the pull
+  request, list its commits with `git log origin/igus-fork..HEAD` and check
+  that each belongs to the change.
+- **Branch names**: `<type>/<short-id>-<slug>`. `<type>` is the commit
+  prefix of the main change, `<short-id>` the beads ID without the
+  `sboos-igus-skills-` prefix, e.g. `fix/e04.1-benchmark-token-usage`.
+  Upstream branches drop the ID; see `docs/repositories.md`.
+- **Beads commit last**: export beads after each mutation as usual, but
+  commit `.beads/issues.jsonl` once, as the last commit of the change, e.g.
+  `chore(beads): close benchmark token usage fix`.
+
 ## Creating skills
 
 When the user asks to create a new skill, follow instructions in `docs/create_new_skill-process.md`. Do not invoke the skill-creator skill — this project has its own process that supersedes it.
