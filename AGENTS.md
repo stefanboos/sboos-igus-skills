@@ -69,7 +69,10 @@ what the diff already makes obvious, such as file lists or trivial changes.
 
 See `docs/map.md` for complete structure and file descriptions.
 
+## Repositories and upstream
+
+This repository is a fork of a fork. Before carrying a change upstream or syncing `fork`, follow `docs/repositories.md`.
+
 ## Creating skills
 
 When the user asks to create a new skill, follow instructions in `docs/create_new_skill-process.md`. Do not invoke the skill-creator skill — this project has its own process that supersedes it.
-
