@@ -12,6 +12,10 @@
 
 `vendored_patch.py` replaces each upstream block with its patched block. It fails loudly and writes nothing if the file contains a block in neither version, or an upstream block more than once: then upstream changed, and a human decides whether the fix is still needed. Keep blocks small, so that unrelated upstream edits do not break them, but unique in the file.
 
+## Change a patch
+
+After changing the patched text of a block, run `./update-docs` instead of the patch script alone, then run all tests. The patch script does not recognise an older patched version of a block. If the block inserts code after an anchor, its patched text contains the upstream block: the script then inserts the new version, keeps the old one and reports `patched`. `./update-docs` restores the upstream file first.
+
 ## Run update-docs
 
 `./update-docs` refreshes all vendored sources at once. In a change that only adds or updates a patch, discard unrelated upstream changes with `git restore`. Refreshing the vendored docs is separate work.
