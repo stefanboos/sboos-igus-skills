@@ -17,6 +17,8 @@ the fix itself, if upstream fixed it) needs a human look.
 import sys
 from pathlib import Path
 
+import vendored_patch
+
 VIEWER_PATH = (
     Path(__file__).resolve().parent.parent
     / "docs/knowledge/anthropic-skill-creator/eval-viewer/generate_review.py"
@@ -61,34 +63,7 @@ PATCHED_BLOCK = '''    else:
 '''
 
 
-class PatchTargetChanged(Exception):
-    """Upstream's embed_file no longer matches what this patch expects."""
-
-
-def apply_inline_text_patch(viewer_path: Path) -> str:
-    content = viewer_path.read_text()
-    if PATCHED_BLOCK in content:
-        return "already patched"
-    if UPSTREAM_BLOCK not in content:
-        raise PatchTargetChanged(
-            f"{viewer_path} has neither the upstream nor the patched embed_file block. "
-            "Upstream changed — review whether the inline-text fix is still needed "
-            "and update patch_eval_viewer.py."
-        )
-    viewer_path.write_text(content.replace(UPSTREAM_BLOCK, PATCHED_BLOCK))
-    return "patched"
-
-
-def main(argv: list[str]) -> int:
-    viewer_path = Path(argv[1]) if len(argv) > 1 else VIEWER_PATH
-    try:
-        result = apply_inline_text_patch(viewer_path)
-    except PatchTargetChanged as e:
-        print(f"ERROR: {e}", file=sys.stderr)
-        return 1
-    print(f"eval viewer inline-text fix: {result}")
-    return 0
-
-
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv))
+    raise SystemExit(
+        vendored_patch.main(sys.argv, "eval viewer inline-text fix", VIEWER_PATH, UPSTREAM_BLOCK, PATCHED_BLOCK)
+    )
