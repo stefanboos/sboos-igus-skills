@@ -13,8 +13,6 @@ This fork installs skills per project with [skill-manager](https://github.com/om
 | General skills | `https://github.com/wonderbird/skill-factory` | `fork` |
 | igus-specific skills | `https://github.com/stefanboos/sboos-igus-skills` | `igus-fork` |
 
-`igus-fork` holds no skills yet. Add its source once it does.
-
 ## First-time setup
 
 Import every skill from a source into the sm store. This deploys nothing:
