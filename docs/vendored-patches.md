@@ -1,12 +1,12 @@
 # Fixing vendored upstream files
 
-`./update-docs` overwrites everything under `docs/knowledge/` with the latest upstream version. A hand edit there is lost on the next run. Fix a vendored file with a patch script instead; `./update-docs` re-applies it after every fetch.
+`./update-docs` overwrites everything under `docs/knowledge/` with the latest upstream version. Fix a vendored file with a patch script instead; `./update-docs` re-applies it after every fetch.
 
 ## Add a patch
 
 1. Write an acceptance test `scripts/test_<topic>.py` that runs the vendored file as a user would. It must fail before the fix. Example: `scripts/test_aggregate_benchmark_tokens.py`.
 2. Add `scripts/patch_<topic>.py`. Its docstring explains what upstream does wrong and when the patch can go. It defines the target path, `UPSTREAM_BLOCK` and `PATCHED_BLOCK`, and calls `vendored_patch.main(...)`. Example: `scripts/patch_aggregate_benchmark.py`.
-3. Import the script module in `scripts/test_vendored_patch.py` and add it to `PATCH_SCRIPTS`. That file tests the shared logic once and the wiring of every patch script.
+3. Import the script module in `scripts/test_vendored_patch.py` and add it to `PATCH_SCRIPTS`.
 4. Add `uv run scripts/patch_<topic>.py` to `update-docs` and list the new scripts in `docs/map.md`.
 5. Run the patch script, then all tests. Commit the patched vendored file together with the scripts.
 
@@ -14,6 +14,6 @@
 
 ## Run update-docs
 
-`./update-docs` refreshes all vendored sources at once. In a change that only adds or updates a patch, keep only the patch-related result and discard unrelated upstream changes with `git restore`. Refreshing the vendored docs is separate work.
+`./update-docs` refreshes all vendored sources at once. In a change that only adds or updates a patch, discard unrelated upstream changes with `git restore`. Refreshing the vendored docs is separate work.
 
 A second run must leave `docs/knowledge/` unchanged. Every patch script then reports `patched` again, because the fetch restores the upstream files first.

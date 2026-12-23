@@ -29,11 +29,9 @@ This repository creates Claude Code skills. Read `docs/project.md` for goals and
   result.
 - **Hidden files**: the LS tool does not show hidden files; use
   `ls -la <path>` via Bash to check for hidden files or directories.
-- **Open vim buffers**: the user reviews and edits files in vim while you
-  work. Before editing or committing a file, run `vim -r` in the file's
-  directory; it lists the swap files there. If the file's entry shows
-  `modified: YES`, stop and ask the user, because the buffer holds unsaved
-  edits.
+- **Open vim buffers**: the user edits files in vim while you work. Before
+  editing or committing a file, run `vim -r` in its directory; if the
+  file's entry shows `modified: YES`, stop and ask the user.
 
 ## Mandatory skill invocations
 
@@ -70,8 +68,6 @@ what the diff already makes obvious, such as file lists or trivial changes.
 ./update-docs    # Fetch latest Anthropic skill documentation
 ```
 
-## Vendored upstream files
-
 Never edit files under `docs/knowledge/` by hand: `./update-docs` overwrites
 them. Fix them with a patch script as described in `docs/vendored-patches.md`.
 
@@ -79,12 +75,10 @@ them. Fix them with a patch script as described in `docs/vendored-patches.md`.
 
 See `docs/map.md` for complete structure and file descriptions.
 
-## Repositories and upstream
-
-This repository is a fork of a fork. Before carrying a change upstream or syncing `fork`, follow `docs/repositories.md`.
-
 ## Branches and commits
 
+- **Upstream**: before carrying a change upstream or syncing `fork`, follow
+  `docs/repositories.md`.
 - **Branch from `origin/igus-fork`**: fetch, then branch from
   `origin/igus-fork`, not from the local `igus-fork`; it may hold unpushed
   commits that would end up in the pull request. Before creating the pull
@@ -93,10 +87,8 @@ This repository is a fork of a fork. Before carrying a change upstream or syncin
 - **Branch names**: `<type>/<short-id>-<slug>`. `<type>` is the commit
   prefix of the main change, `<short-id>` the beads ID without the
   `sboos-igus-skills-` prefix, e.g. `fix/e04.1-benchmark-token-usage`.
-  Upstream branches drop the ID; see `docs/repositories.md`.
-- **Beads commit last**: export beads after each mutation as usual, but
-  commit `.beads/issues.jsonl` once, as the last commit of the change, e.g.
-  `chore(beads): close benchmark token usage fix`.
+- **Beads commit last**: commit `.beads/issues.jsonl` once, as the last
+  commit of the change, e.g. `chore(beads): close benchmark token usage fix`.
 
 ## Creating skills
 
