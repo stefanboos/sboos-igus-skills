@@ -26,7 +26,7 @@ AGGREGATE_PATH = (
     / "docs/knowledge/anthropic-skill-creator/scripts/aggregate_benchmark.py"
 )
 
-UPSTREAM_BLOCK = '''                if result["time_seconds"] == 0.0 and timing_file.exists():
+TOKENS_UPSTREAM = '''                if result["time_seconds"] == 0.0 and timing_file.exists():
                     try:
                         with open(timing_file) as tf:
                             timing_data = json.load(tf)
@@ -34,7 +34,7 @@ UPSTREAM_BLOCK = '''                if result["time_seconds"] == 0.0 and timing_
                         result["tokens"] = timing_data.get("total_tokens", 0)
 '''
 
-PATCHED_BLOCK = '''                # Tokens exist only in timing.json, so read it even when
+TOKENS_PATCHED = '''                # Tokens exist only in timing.json, so read it even when
                 # grading.json already carries the timing
                 if timing_file.exists():
                     try:
@@ -45,8 +45,10 @@ PATCHED_BLOCK = '''                # Tokens exist only in timing.json, so read i
                         result["tokens"] = timing_data.get("total_tokens", 0)
 '''
 
+BLOCKS = [(TOKENS_UPSTREAM, TOKENS_PATCHED)]
+
 
 if __name__ == "__main__":
     raise SystemExit(
-        vendored_patch.main(sys.argv, "aggregate_benchmark token fix", AGGREGATE_PATH, UPSTREAM_BLOCK, PATCHED_BLOCK)
+        vendored_patch.main(sys.argv, "aggregate_benchmark token fix", AGGREGATE_PATH, BLOCKS)
     )

@@ -62,8 +62,10 @@ PATCHED_BLOCK = '''    else:
         }
 '''
 
+BLOCKS = [(UPSTREAM_BLOCK, PATCHED_BLOCK)]
+
 
 if __name__ == "__main__":
     raise SystemExit(
-        vendored_patch.main(sys.argv, "eval viewer inline-text fix", VIEWER_PATH, UPSTREAM_BLOCK, PATCHED_BLOCK)
+        vendored_patch.main(sys.argv, "eval viewer inline-text fix", VIEWER_PATH, BLOCKS)
     )
