@@ -40,7 +40,9 @@ skill-factory/
 │   ├── create_evals-process.md        # Instructions for evaluating skills
 │   ├── install-with-skill-manager.md   # Install skills per project with sm
 │   ├── map.md                          # This file - repository structure
-│   └── project.md                      # Project-specific information
+│   ├── project.md                      # Project-specific information
+│   ├── repositories.md                 # Fork chain, upstream contribution, syncing fork
+│   └── vendored-patches.md             # Fix files under docs/knowledge/ with patch scripts
 └── output_skills/                      # Created skills organized by category
     ├── testing/
     │   ├── tdd/
