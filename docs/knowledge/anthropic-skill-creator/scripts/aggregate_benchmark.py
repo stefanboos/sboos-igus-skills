@@ -276,7 +276,8 @@ def format_run_counts(smallest_count_by_config: dict) -> int | str:
     return " / ".join(parts)
 
 
-def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "") -> dict:
+def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "",
+                       executor_model: str = "", analyzer_model: str = "") -> dict:
     """
     Generate complete benchmark.json from run results.
     """
@@ -316,8 +317,8 @@ def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: st
         "metadata": {
             "skill_name": skill_name or "<skill-name>",
             "skill_path": skill_path or "<path/to/skill>",
-            "executor_model": "<model-name>",
-            "analyzer_model": "<model-name>",
+            "executor_model": executor_model or "<model-name>",
+            "analyzer_model": analyzer_model or "<model-name>",
             "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "evals_run": eval_ids,
             "runs_per_configuration": runs_per_configuration(results, eval_ids)
@@ -345,7 +346,8 @@ def generate_markdown(benchmark: dict) -> str:
     lines = [
         f"# Skill Benchmark: {metadata['skill_name']}",
         "",
-        f"**Model**: {metadata['executor_model']}",
+        f"**Executor model**: {metadata['executor_model']}",
+        f"**Analyzer model**: {metadata['analyzer_model']}",
         f"**Date**: {metadata['timestamp']}",
         f"**Evals**: {', '.join(map(str, metadata['evals_run']))} ({metadata['runs_per_configuration']} runs each per configuration)",
         "",
@@ -407,6 +409,16 @@ def main():
         help="Path to the skill being benchmarked"
     )
     parser.add_argument(
+        "--executor-model",
+        default="",
+        help="Model that ran the evals"
+    )
+    parser.add_argument(
+        "--analyzer-model",
+        default="",
+        help="Model that analyzes the benchmark"
+    )
+    parser.add_argument(
         "--output", "-o",
         type=Path,
         help="Output path for benchmark.json (default: <benchmark_dir>/benchmark.json)"
@@ -419,7 +431,8 @@ def main():
         sys.exit(1)
 
     # Generate benchmark
-    benchmark = generate_benchmark(args.benchmark_dir, args.skill_name, args.skill_path)
+    benchmark = generate_benchmark(args.benchmark_dir, args.skill_name, args.skill_path,
+                                   args.executor_model, args.analyzer_model)
 
     # Determine output paths
     output_json = args.output or (args.benchmark_dir / "benchmark.json")

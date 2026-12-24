@@ -1132,6 +1132,8 @@
       if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
       if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
       html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      if (metadata.executor_model) html += " &mdash; Executor model: " + escapeHtml(metadata.executor_model);
+      if (metadata.analyzer_model) html += " &mdash; Analyzer model: " + escapeHtml(metadata.analyzer_model);
       html += "</p>";
 
       // Summary table

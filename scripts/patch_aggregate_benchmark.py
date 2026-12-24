@@ -19,6 +19,12 @@ configurations' counts differ, the value is a string such as
 "12 with_skill / 5 without_skill", which the viewer and benchmark.md print
 unchanged.
 
+Models: upstream hardcodes executor_model and analyzer_model to
+"<model-name>", so the report does not say which models produced and
+analyzed the numbers. This patch adds --executor-model and --analyzer-model,
+writes them into the metadata and names both in benchmark.md. Without the
+flags, the upstream placeholder stays.
+
 Runs as part of ./update-docs so the fixes survive every doc refresh.
 Fails loudly if upstream changed any block this script replaces — then the
 patch (or the fix itself, if upstream fixed it) needs a human look.
@@ -118,10 +124,68 @@ RUN_COUNTS_METADATA_UPSTREAM = '''            "runs_per_configuration": 3
 RUN_COUNTS_METADATA_PATCHED = '''            "runs_per_configuration": runs_per_configuration(results, eval_ids)
 '''
 
+MODELS_SIGNATURE_UPSTREAM = '''def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "") -> dict:
+'''
+
+MODELS_SIGNATURE_PATCHED = '''def generate_benchmark(benchmark_dir: Path, skill_name: str = "", skill_path: str = "",
+                       executor_model: str = "", analyzer_model: str = "") -> dict:
+'''
+
+MODELS_METADATA_UPSTREAM = '''            "executor_model": "<model-name>",
+            "analyzer_model": "<model-name>",
+'''
+
+MODELS_METADATA_PATCHED = '''            "executor_model": executor_model or "<model-name>",
+            "analyzer_model": analyzer_model or "<model-name>",
+'''
+
+MODELS_MARKDOWN_UPSTREAM = '''        f"**Model**: {metadata['executor_model']}",
+'''
+
+MODELS_MARKDOWN_PATCHED = '''        f"**Executor model**: {metadata['executor_model']}",
+        f"**Analyzer model**: {metadata['analyzer_model']}",
+'''
+
+MODELS_ARGUMENTS_UPSTREAM = '''    parser.add_argument(
+        "--skill-path",
+        default="",
+        help="Path to the skill being benchmarked"
+    )
+'''
+
+MODELS_ARGUMENTS_PATCHED = '''    parser.add_argument(
+        "--skill-path",
+        default="",
+        help="Path to the skill being benchmarked"
+    )
+    parser.add_argument(
+        "--executor-model",
+        default="",
+        help="Model that ran the evals"
+    )
+    parser.add_argument(
+        "--analyzer-model",
+        default="",
+        help="Model that analyzes the benchmark"
+    )
+'''
+
+MODELS_CALL_UPSTREAM = '''    benchmark = generate_benchmark(args.benchmark_dir, args.skill_name, args.skill_path)
+'''
+
+MODELS_CALL_PATCHED = '''    benchmark = generate_benchmark(args.benchmark_dir, args.skill_name, args.skill_path,
+                                   args.executor_model, args.analyzer_model)
+'''
+
 BLOCKS = [
     (TOKENS_UPSTREAM, TOKENS_PATCHED),
     (RUN_COUNTS_HELPER_UPSTREAM, RUN_COUNTS_HELPER_PATCHED),
     (RUN_COUNTS_METADATA_UPSTREAM, RUN_COUNTS_METADATA_PATCHED),
+    (MODELS_SIGNATURE_UPSTREAM, MODELS_SIGNATURE_PATCHED),
+    (MODELS_METADATA_UPSTREAM, MODELS_METADATA_PATCHED),
+    (MODELS_MARKDOWN_UPSTREAM, MODELS_MARKDOWN_PATCHED),
+    (MODELS_ARGUMENTS_UPSTREAM, MODELS_ARGUMENTS_PATCHED),
+    (MODELS_CALL_UPSTREAM, MODELS_CALL_PATCHED),
 ]
 
 

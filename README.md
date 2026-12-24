@@ -20,6 +20,7 @@ This keeps context lean while making rich knowledge available on demand.
 ## Prerequisites
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) runs `./update-docs` and the scripts in `scripts/`.
+- [Node.js](https://nodejs.org/) runs the eval viewer in `scripts/test_aggregate_benchmark_models.py`. Without it, that test is skipped.
 
 ## Quick Start
 

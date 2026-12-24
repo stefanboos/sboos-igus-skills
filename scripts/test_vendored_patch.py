@@ -13,6 +13,7 @@ import pytest
 SCRIPTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 import patch_aggregate_benchmark
+import patch_benchmark_viewer
 import patch_eval_viewer
 from vendored_patch import PatchTargetChanged, apply_patch
 
@@ -25,7 +26,7 @@ CHANGED_UPSTREAM = "    something_new_from_upstream()\n"
 ONE_BLOCK = [(UPSTREAM_BLOCK, PATCHED_BLOCK)]
 TWO_BLOCKS = [(UPSTREAM_BLOCK, PATCHED_BLOCK), (OTHER_UPSTREAM_BLOCK, OTHER_PATCHED_BLOCK)]
 
-PATCH_SCRIPTS = [patch_eval_viewer, patch_aggregate_benchmark]
+PATCH_SCRIPTS = [patch_eval_viewer, patch_aggregate_benchmark, patch_benchmark_viewer]
 
 
 def vendored_file(tmp_path, body):

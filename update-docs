@@ -6,3 +6,4 @@ uv run scripts/fetch_skill_creator.py
 uv run scripts/fetch_writing_for_agents.py
 uv run scripts/patch_eval_viewer.py
 uv run scripts/patch_aggregate_benchmark.py
+uv run scripts/patch_benchmark_viewer.py

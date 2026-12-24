@@ -178,10 +178,13 @@ Once every run has a `grading.json`, build the benchmark — never hand-write `b
 
 ```bash
 cd docs/knowledge/anthropic-skill-creator
-python -m scripts.aggregate_benchmark <absolute-path-to-$ITER> --skill-name {name}
+python -m scripts.aggregate_benchmark <absolute-path-to-$ITER> --skill-name {name} \
+  --executor-model {executor-model-id} --analyzer-model {analyzer-model-id}
 ```
 
 This writes `$ITER/benchmark.json` and `benchmark.md` with pass rate, time, and tokens per configuration (mean ± stddev) plus the delta.
+
+`--executor-model` is the model the eval runs used, `--analyzer-model` the model you will spawn the analyst on. Unless the user asked for other models, both are the model ID powering the current session (it's in your system prompt): subagents run on it by default. `benchmark.md` and the viewer's Benchmark tab name both models; without the flags they show `<model-name>`. Both come from our local patches `scripts/patch_aggregate_benchmark.py` and `scripts/patch_benchmark_viewer.py`.
 
 `runs_per_configuration` is, per configuration, the smallest number of graded runs any eval has. If the configurations' counts differ, it is a string such as `"12 with_skill / 5 without_skill"`, not the number `references/schemas.md` describes. If a configuration's evals have different counts, the script prints a warning naming the evals with fewer runs. Both come from our local patch `scripts/patch_aggregate_benchmark.py`.
 
