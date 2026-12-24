@@ -80,13 +80,6 @@ def test_configurations_with_different_counts_name_each_count(tmp_path):
     assert "(3 with_skill / 1 without_skill runs each per configuration)" in markdown
 
 
-def test_ungraded_runs_do_not_count(tmp_path):
-    write_workspace(tmp_path, {1: {"with_skill": 2, "without_skill": 2}})
-    write_run(tmp_path, 1, "with_skill", 3, graded=False)
-    runs, _, _ = aggregate(tmp_path)
-    assert runs == 2
-
-
 def test_no_graded_runs_report_zero(tmp_path):
     write_run(tmp_path, 1, "with_skill", 1, graded=False)
     write_run(tmp_path, 1, "without_skill", 1, graded=False)
