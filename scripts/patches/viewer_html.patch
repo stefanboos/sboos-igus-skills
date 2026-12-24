@@ -1,0 +1,21 @@
+Local fix to Anthropic's eval viewer page; see docs/vendored-patches.md.
+
+Upstream's Benchmark tab names skill, date, evals and runs per configuration,
+but not the models, so the viewer does not say which models produced and
+analyzed the numbers. This patch adds the executor and analyzer model from
+the benchmark metadata to the tab's header. aggregate_benchmark.patch
+in this folder writes both models into the metadata.
+
+diff --git a/docs/knowledge/anthropic-skill-creator/eval-viewer/viewer.html b/docs/knowledge/anthropic-skill-creator/eval-viewer/viewer.html
+index 6d8e963..f1d23d5 100644
+--- a/docs/knowledge/anthropic-skill-creator/eval-viewer/viewer.html
++++ b/docs/knowledge/anthropic-skill-creator/eval-viewer/viewer.html
+@@ -1132,6 +1132,8 @@
+       if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+       if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+       html += (metadata.runs_per_configuration || "?") + " runs per configuration";
++      if (metadata.executor_model) html += " &mdash; Executor model: " + escapeHtml(metadata.executor_model);
++      if (metadata.analyzer_model) html += " &mdash; Analyzer model: " + escapeHtml(metadata.analyzer_model);
+       html += "</p>";
+ 
+       // Summary table

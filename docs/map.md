@@ -12,11 +12,10 @@ skill-factory/
 │   │   ├── skill_creator.py            # Fetch latest skill-creator from GitHub
 │   │   └── writing_for_agents.py       # Fetch Matt Pocock's writing-for-agents skill (MIT)
 │   ├── patches/                        # ./update-docs, step 2: re-apply local fixes; see docs/vendored-patches.md
-│   │   ├── apply.py                    # Apply every patch in this folder
-│   │   ├── aggregate_benchmark.py      # Patch: tokens from timing.json, real run counts, models
-│   │   ├── generate_review.py          # Patch: inline text for extensionless outputs in the viewer
-│   │   ├── viewer_html.py              # Patch: models in the viewer's Benchmark tab
-│   │   ├── test_apply.py               # Tests for apply.py and every patch
+│   │   ├── aggregate_benchmark.patch   # Tokens from timing.json, real run counts, models
+│   │   ├── generate_review.patch       # Inline text for extensionless outputs in the viewer
+│   │   ├── viewer_html.patch           # Models in the viewer's Benchmark tab
+│   │   ├── test_patches.py             # Committed vendored files contain every patch
 │   │   ├── test_aggregate_benchmark_tokens.py # Acceptance test: benchmark reports token usage
 │   │   ├── test_aggregate_benchmark_run_counts.py # Acceptance test: benchmark reports real run counts
 │   │   └── test_aggregate_benchmark_models.py # Acceptance test: benchmark and viewer name the executor and analyzer model

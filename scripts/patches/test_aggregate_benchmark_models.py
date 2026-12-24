@@ -82,8 +82,8 @@ def test_viewer_shows_both_models():
     viewer = VIEWER_TEMPLATE.read_text()
     assert "metadata.executor_model" in viewer
     assert "metadata.analyzer_model" in viewer
-    # The patched lines call escapeHtml, which the patch's upstream anchor
-    # does not, so a rename upstream would go unnoticed by apply.py
+    # The patched lines call escapeHtml, which lies outside the patch's
+    # context lines, so an upstream rename would not stop the patch applying
     assert "function escapeHtml(" in viewer
 
 
