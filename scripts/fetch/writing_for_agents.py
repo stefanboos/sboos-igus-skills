@@ -8,7 +8,7 @@ import requests
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).parent
-REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent.parent
 OUTPUT_DIR = REPO_ROOT / "docs" / "knowledge" / "writing-for-agents"
 
 REPO = "mattpocock/skills"

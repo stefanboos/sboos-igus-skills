@@ -8,7 +8,7 @@
 Runs the vendored aggregate_benchmark.py in docs/knowledge as a skill author
 would and checks the vendored eval viewer. Fails when the vendored copies
 lack the local model fix, e.g. after a re-fetch from upstream that skipped
-the patch scripts.
+the patches.
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-SKILL_CREATOR = Path(__file__).resolve().parent.parent / "docs/knowledge/anthropic-skill-creator"
+SKILL_CREATOR = Path(__file__).resolve().parents[2] / "docs/knowledge/anthropic-skill-creator"
 AGGREGATE_SCRIPT = SKILL_CREATOR / "scripts/aggregate_benchmark.py"
 VIEWER_TEMPLATE = SKILL_CREATOR / "eval-viewer/viewer.html"
 
@@ -83,7 +83,7 @@ def test_viewer_shows_both_models():
     assert "metadata.executor_model" in viewer
     assert "metadata.analyzer_model" in viewer
     # The patched lines call escapeHtml, which the patch's upstream anchor
-    # does not, so a rename upstream would go unnoticed by vendored_patch.py
+    # does not, so a rename upstream would go unnoticed by apply.py
     assert "function escapeHtml(" in viewer
 
 

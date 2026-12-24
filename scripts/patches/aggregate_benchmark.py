@@ -1,8 +1,4 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.11"
-# ///
-"""Re-apply our local fixes to Anthropic's aggregate_benchmark.py after ./update-docs.
+"""Local fixes to Anthropic's aggregate_benchmark.py; see apply.py.
 
 Tokens: upstream reads total_tokens from the run's timing.json only when
 grading.json has no timing block. The grader copies timing.json into
@@ -25,20 +21,9 @@ analyzed the numbers. This patch adds --executor-model and --analyzer-model,
 writes them into the metadata and names both in benchmark.md. Without the
 flags, the upstream placeholder stays.
 
-Runs as part of ./update-docs so the fixes survive every doc refresh.
-Fails loudly if upstream changed any block this script replaces — then the
-patch (or the fix itself, if upstream fixed it) needs a human look.
 """
 
-import sys
-from pathlib import Path
-
-import vendored_patch
-
-AGGREGATE_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "docs/knowledge/anthropic-skill-creator/scripts/aggregate_benchmark.py"
-)
+TARGET = "anthropic-skill-creator/scripts/aggregate_benchmark.py"
 
 TOKENS_UPSTREAM = '''                if result["time_seconds"] == 0.0 and timing_file.exists():
                     try:
@@ -70,7 +55,7 @@ RUN_COUNTS_HELPER_PATCHED = '''    return run_summary
 def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
     """How many graded runs back the benchmark numbers.
 
-    Local patch (scripts/patch_aggregate_benchmark.py); upstream hardcodes 3.
+    Local patch (scripts/patches/aggregate_benchmark.py); upstream hardcodes 3.
     Reports each configuration's smallest per-eval run count and warns when
     its evals have different run counts.
     """
@@ -187,9 +172,3 @@ BLOCKS = [
     (MODELS_ARGUMENTS_UPSTREAM, MODELS_ARGUMENTS_PATCHED),
     (MODELS_CALL_UPSTREAM, MODELS_CALL_PATCHED),
 ]
-
-
-if __name__ == "__main__":
-    raise SystemExit(
-        vendored_patch.main(sys.argv, "aggregate_benchmark fixes", AGGREGATE_PATH, BLOCKS)
-    )

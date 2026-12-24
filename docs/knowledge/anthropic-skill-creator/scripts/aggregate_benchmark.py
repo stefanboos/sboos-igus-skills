@@ -230,7 +230,7 @@ def aggregate_results(results: dict) -> dict:
 def runs_per_configuration(results: dict, eval_ids: list) -> int | str:
     """How many graded runs back the benchmark numbers.
 
-    Local patch (scripts/patch_aggregate_benchmark.py); upstream hardcodes 3.
+    Local patch (scripts/patches/aggregate_benchmark.py); upstream hardcodes 3.
     Reports each configuration's smallest per-eval run count and warns when
     its evals have different run counts.
     """

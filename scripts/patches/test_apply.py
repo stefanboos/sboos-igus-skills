@@ -10,12 +10,9 @@ from pathlib import Path
 
 import pytest
 
-SCRIPTS_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPTS_DIR))
-import patch_aggregate_benchmark
-import patch_benchmark_viewer
-import patch_eval_viewer
-from vendored_patch import PatchTargetChanged, apply_patch
+PATCHES_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(PATCHES_DIR))
+from apply import KNOWLEDGE_DIR, PatchTargetChanged, apply_patch, patches
 
 UPSTREAM_BLOCK = "    upstream_code()\n"
 PATCHED_BLOCK = "    patched_code()\n"
@@ -26,7 +23,7 @@ CHANGED_UPSTREAM = "    something_new_from_upstream()\n"
 ONE_BLOCK = [(UPSTREAM_BLOCK, PATCHED_BLOCK)]
 TWO_BLOCKS = [(UPSTREAM_BLOCK, PATCHED_BLOCK), (OTHER_UPSTREAM_BLOCK, OTHER_PATCHED_BLOCK)]
 
-PATCH_SCRIPTS = [patch_eval_viewer, patch_aggregate_benchmark, patch_benchmark_viewer]
+PATCHES = patches()
 
 
 def vendored_file(tmp_path, body):
@@ -35,13 +32,29 @@ def vendored_file(tmp_path, body):
     return path
 
 
-def run_cli(script_module, path):
-    script = SCRIPTS_DIR / f"{script_module.__name__}.py"
+def all_upstream_blocks(patch):
+    return "".join(upstream for upstream, _ in patch.BLOCKS)
+
+
+def knowledge_dir_with_upstream_files(tmp_path):
+    """A docs/knowledge stand-in where every patch target is unpatched."""
+    for patch in PATCHES:
+        target = tmp_path / patch.TARGET
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(all_upstream_blocks(patch))
+    return tmp_path
+
+
+def run_cli(knowledge_dir):
     return subprocess.run(
-        [sys.executable, str(script), str(path)],
+        [sys.executable, str(PATCHES_DIR / "apply.py"), str(knowledge_dir)],
         capture_output=True,
         text=True,
     )
+
+
+def patch_name(patch):
+    return Path(patch.__file__).stem
 
 
 def test_patches_upstream_content(tmp_path):
@@ -75,7 +88,7 @@ def test_patches_every_block(tmp_path):
 
 
 def test_patches_blocks_added_after_an_earlier_patch(tmp_path):
-    """A patch script gained a block; the vendored file has only the old one patched."""
+    """A patch gained a block; the vendored file has only the old one patched."""
     path = vendored_file(tmp_path, PATCHED_BLOCK + OTHER_UPSTREAM_BLOCK)
     assert apply_patch(path, TWO_BLOCKS) == "patched"
     assert path.read_text() == f"def vendored():\n{PATCHED_BLOCK}{OTHER_PATCHED_BLOCK}"
@@ -105,28 +118,37 @@ def test_ambiguous_upstream_block_writes_nothing(tmp_path):
     assert path.read_text() == before
 
 
-def all_upstream_blocks(script_module):
-    return "".join(upstream for upstream, _ in script_module.BLOCKS)
+def test_every_patch_targets_an_existing_vendored_file():
+    assert PATCHES, "apply.py found no patches"
+    for patch in PATCHES:
+        assert (KNOWLEDGE_DIR / patch.TARGET).is_file(), patch_name(patch)
 
 
-@pytest.mark.parametrize("script_module", PATCH_SCRIPTS, ids=lambda m: m.__name__)
-def test_cli_patches_and_reports(tmp_path, script_module):
-    path = vendored_file(tmp_path, all_upstream_blocks(script_module))
-    out = run_cli(script_module, path)
+def test_cli_applies_every_patch_and_reports(tmp_path):
+    knowledge_dir = knowledge_dir_with_upstream_files(tmp_path)
+    out = run_cli(knowledge_dir)
     assert out.returncode == 0, out.stderr
-    assert "patched" in out.stdout
-    content = path.read_text()
-    for _, patched in script_module.BLOCKS:
-        assert patched in content
+    for patch in PATCHES:
+        assert f"{patch.TARGET}: patched" in out.stdout
+        content = (knowledge_dir / patch.TARGET).read_text()
+        for _, patched in patch.BLOCKS:
+            assert patched in content
 
 
-@pytest.mark.parametrize("script_module", PATCH_SCRIPTS, ids=lambda m: m.__name__)
-def test_cli_fails_loudly_on_changed_upstream(tmp_path, script_module):
-    path = vendored_file(tmp_path, CHANGED_UPSTREAM)
-    out = run_cli(script_module, path)
+@pytest.mark.parametrize("changed_patch", PATCHES, ids=patch_name)
+def test_cli_fails_loudly_on_changed_upstream(tmp_path, changed_patch):
+    knowledge_dir = knowledge_dir_with_upstream_files(tmp_path)
+    changed_target = knowledge_dir / changed_patch.TARGET
+    changed_target.write_text(CHANGED_UPSTREAM)
+    out = run_cli(knowledge_dir)
     assert out.returncode != 0
     assert "upstream" in out.stderr.lower()
-    assert f"{script_module.__name__}.py" in out.stderr
+    assert f"Patch: {patch_name(changed_patch)}.py" in out.stderr
+    assert changed_target.read_text() == CHANGED_UPSTREAM
+    # The other patches still apply, so one run reports every changed target
+    for patch in PATCHES:
+        if patch is not changed_patch:
+            assert f"{patch.TARGET}: patched" in out.stdout
 
 
 if __name__ == "__main__":

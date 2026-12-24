@@ -7,7 +7,7 @@
 
 Runs the script in docs/knowledge as a skill author would. Fails when the
 vendored copy lacks the local run-count fix, e.g. after a re-fetch from
-upstream that skipped the patch scripts.
+upstream that skipped the patches.
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-SKILL_CREATOR = Path(__file__).resolve().parent.parent / "docs/knowledge/anthropic-skill-creator"
+SKILL_CREATOR = Path(__file__).resolve().parents[2] / "docs/knowledge/anthropic-skill-creator"
 AGGREGATE_SCRIPT = SKILL_CREATOR / "scripts/aggregate_benchmark.py"
 REVIEW_SCRIPT = SKILL_CREATOR / "eval-viewer/generate_review.py"
 VIEWER_TEMPLATE = SKILL_CREATOR / "eval-viewer/viewer.html"

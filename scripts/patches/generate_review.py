@@ -1,28 +1,13 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.11"
-# ///
-"""Re-apply our local fix to Anthropic's eval viewer after ./update-docs.
+"""Local fix to Anthropic's eval viewer generator; see apply.py.
 
 Upstream renders only known text extensions inline; extensionless outputs
 (bash scripts like `cleanup-logs`) become download-only blobs, which makes
 code review in the viewer impossible. This patch teaches embed_file to
 render any UTF-8-decodable unknown file as inline text.
 
-Runs as part of ./update-docs so the fix survives every doc refresh.
-Fails loudly if upstream's embed_file changed shape — then the patch (or
-the fix itself, if upstream fixed it) needs a human look.
 """
 
-import sys
-from pathlib import Path
-
-import vendored_patch
-
-VIEWER_PATH = (
-    Path(__file__).resolve().parent.parent
-    / "docs/knowledge/anthropic-skill-creator/eval-viewer/generate_review.py"
-)
+TARGET = "anthropic-skill-creator/eval-viewer/generate_review.py"
 
 UPSTREAM_BLOCK = '''    else:
         # Binary / unknown — base64 download link
@@ -63,9 +48,3 @@ PATCHED_BLOCK = '''    else:
 '''
 
 BLOCKS = [(UPSTREAM_BLOCK, PATCHED_BLOCK)]
-
-
-if __name__ == "__main__":
-    raise SystemExit(
-        vendored_patch.main(sys.argv, "eval viewer inline-text fix", VIEWER_PATH, BLOCKS)
-    )

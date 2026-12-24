@@ -7,7 +7,7 @@
 
 Runs the script in docs/knowledge as a skill author would. Fails when the
 vendored copy lacks the local token fix, e.g. after a re-fetch from upstream
-that skipped the patch scripts.
+that skipped the patches.
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 AGGREGATE_SCRIPT = (
-    Path(__file__).resolve().parent.parent
+    Path(__file__).resolve().parents[2]
     / "docs/knowledge/anthropic-skill-creator/scripts/aggregate_benchmark.py"
 )
 
