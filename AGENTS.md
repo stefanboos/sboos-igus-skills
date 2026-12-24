@@ -89,6 +89,10 @@ See `docs/map.md` for complete structure and file descriptions.
   `sboos-igus-skills-` prefix, e.g. `fix/e04.1-benchmark-token-usage`.
 - **Beads commit last**: commit `.beads/issues.jsonl` once, as the last
   commit of the change, e.g. `chore(beads): close benchmark token usage fix`.
+- **Beads-only commits go to `igus-fork` directly**: a commit that changes
+  only `.beads/issues.jsonl` needs no branch or pull request. Commit it on
+  an up-to-date `igus-fork` and push, e.g. after a merged pull request
+  lacked its final beads commit.
 
 ## Creating skills
 
