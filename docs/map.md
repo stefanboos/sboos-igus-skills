@@ -6,18 +6,21 @@ skill-factory/
 ├── update-docs                         # Bash wrapper to update documentation
 ├── playground/                         # Throw-away exploratory code (gitignored)
 ├── scripts/                            # Automation scripts
-│   ├── sources.txt                     # URLs to fetch docs from
-│   ├── fetch_anthropic_skill_docs.py   # Fetch latest Anthropic docs
-│   ├── fetch_skill_creator.py          # Fetch latest skill-creator from GitHub
-│   ├── fetch_writing_for_agents.py   # Fetch Matt Pocock's writing-for-agents skill (MIT)
+│   ├── fetch/                          # ./update-docs, step 1: download vendored files
+│   │   ├── sources.txt                 # URLs to fetch docs from
+│   │   ├── anthropic_skill_docs.py     # Fetch latest Anthropic docs
+│   │   ├── skill_creator.py            # Fetch latest skill-creator from GitHub
+│   │   └── writing_for_agents.py       # Fetch Matt Pocock's writing-for-agents skill (MIT)
+│   ├── patches/                        # ./update-docs, step 2: re-apply local fixes; see docs/vendored-patches.md
+│   │   ├── aggregate_benchmark.patch   # Tokens from timing.json, real run counts, models
+│   │   ├── generate_review.patch       # Inline text for extensionless outputs in the viewer
+│   │   ├── viewer_html.patch           # Models in the viewer's Benchmark tab
+│   │   ├── test_patches.py             # Committed vendored files contain every patch
+│   │   ├── test_aggregate_benchmark_tokens.py # Acceptance test: benchmark reports token usage
+│   │   ├── test_aggregate_benchmark_run_counts.py # Acceptance test: benchmark reports real run counts
+│   │   └── test_aggregate_benchmark_models.py # Acceptance test: benchmark and viewer name the executor and analyzer model
 │   ├── next_iteration.py               # Mint fresh iteration-N dir in an eval workspace
 │   ├── test_next_iteration.py          # Tests for next_iteration.py
-│   ├── patch_eval_viewer.py            # Re-apply local viewer fix (inline text for extensionless outputs) after update-docs
-│   ├── patch_aggregate_benchmark.py    # Re-apply local benchmark fixes (tokens from timing.json, real run counts) after update-docs
-│   ├── vendored_patch.py               # Shared logic of the patch_*.py scripts
-│   ├── test_vendored_patch.py          # Tests for vendored_patch.py and the patch_*.py scripts
-│   ├── test_aggregate_benchmark_tokens.py # Acceptance test: vendored aggregate_benchmark.py reports token usage
-│   ├── test_aggregate_benchmark_run_counts.py # Acceptance test: vendored aggregate_benchmark.py reports real run counts
 │   └── export-refactoring-attempt      # Export a refactoring attempt for review
 ├── docs/                               # All knowledge about creating skills
 │   ├── knowledge/
@@ -43,7 +46,7 @@ skill-factory/
 │   ├── map.md                          # This file - repository structure
 │   ├── project.md                      # Project-specific information
 │   ├── repositories.md                 # Fork chain, upstream contribution, syncing fork
-│   └── vendored-patches.md             # Fix files under docs/knowledge/ with patch scripts
+│   └── vendored-patches.md             # Fix files under docs/knowledge/ with patches
 └── output_skills/                      # Created skills organized by category
     ├── testing/
     │   ├── tdd/

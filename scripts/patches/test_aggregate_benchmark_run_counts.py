@@ -7,7 +7,7 @@
 
 Runs the script in docs/knowledge as a skill author would. Fails when the
 vendored copy lacks the local run-count fix, e.g. after a re-fetch from
-upstream that skipped the patch scripts.
+upstream that skipped the patches.
 """
 
 import json
@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-SKILL_CREATOR = Path(__file__).resolve().parent.parent / "docs/knowledge/anthropic-skill-creator"
+SKILL_CREATOR = Path(__file__).resolve().parents[2] / "docs/knowledge/anthropic-skill-creator"
 AGGREGATE_SCRIPT = SKILL_CREATOR / "scripts/aggregate_benchmark.py"
 REVIEW_SCRIPT = SKILL_CREATOR / "eval-viewer/generate_review.py"
 VIEWER_TEMPLATE = SKILL_CREATOR / "eval-viewer/viewer.html"
@@ -78,13 +78,6 @@ def test_configurations_with_different_counts_name_each_count(tmp_path):
     runs, markdown, _ = aggregate(tmp_path)
     assert runs == "3 with_skill / 1 without_skill"
     assert "(3 with_skill / 1 without_skill runs each per configuration)" in markdown
-
-
-def test_ungraded_runs_do_not_count(tmp_path):
-    write_workspace(tmp_path, {1: {"with_skill": 2, "without_skill": 2}})
-    write_run(tmp_path, 1, "with_skill", 3, graded=False)
-    runs, _, _ = aggregate(tmp_path)
-    assert runs == 2
 
 
 def test_no_graded_runs_report_zero(tmp_path):

@@ -69,7 +69,7 @@ what the diff already makes obvious, such as file lists or trivial changes.
 ```
 
 Never edit files under `docs/knowledge/` by hand: `./update-docs` overwrites
-them. Fix them with a patch script as described in `docs/vendored-patches.md`.
+them. Fix them with a patch as described in `docs/vendored-patches.md`.
 
 ## Repository Structure
 

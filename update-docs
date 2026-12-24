@@ -1,8 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-uv run scripts/fetch_anthropic_skill_docs.py
-uv run scripts/fetch_skill_creator.py
-uv run scripts/fetch_writing_for_agents.py
-uv run scripts/patch_eval_viewer.py
-uv run scripts/patch_aggregate_benchmark.py
+uv run scripts/fetch/anthropic_skill_docs.py
+uv run scripts/fetch/skill_creator.py
+uv run scripts/fetch/writing_for_agents.py
+
+# Re-apply our fixes to the fetched files; see docs/vendored-patches.md
+failed=0
+for patch in scripts/patches/*.patch; do
+    if git apply "$patch"; then
+        echo "$patch: applied"
+    else
+        echo "ERROR: $patch no longer applies. Upstream changed — review whether the fix is still needed and update the patch." >&2
+        failed=1
+    fi
+done
+exit "$failed"
