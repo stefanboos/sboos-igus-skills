@@ -20,7 +20,6 @@ skill-factory/
 │   ├── test_aggregate_benchmark_tokens.py # Acceptance test: vendored aggregate_benchmark.py reports token usage
 │   ├── test_aggregate_benchmark_run_counts.py # Acceptance test: vendored aggregate_benchmark.py reports real run counts
 │   ├── test_aggregate_benchmark_models.py # Acceptance test: benchmark and viewer name the executor and analyzer model
-│   ├── render_benchmark_tab.js         # Render the viewer's Benchmark tab with node, for tests
 │   └── export-refactoring-attempt      # Export a refactoring attempt for review
 ├── docs/                               # All knowledge about creating skills
 │   ├── knowledge/
