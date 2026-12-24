@@ -2,6 +2,10 @@
 
 `./update-docs` overwrites everything under `docs/knowledge/` with the latest upstream version. Fix a vendored file with a patch script instead; `./update-docs` re-applies it after every fetch.
 
+## Refresh first
+
+Before adding or changing a patch, refresh the vendored files in a pull request of its own: branch from `origin/igus-fork`, run `./update-docs` as described in "Run update-docs" below, run all tests, and merge. Then branch the patch work from the updated `origin/igus-fork` and check that upstream still has the defect. A patch written against stale files may fix what upstream has fixed already, or fail to apply to the current upstream.
+
 ## Add a patch
 
 1. Write an acceptance test `scripts/test_<topic>.py` that runs the vendored file as a user would. It must fail before the fix. Example: `scripts/test_aggregate_benchmark_tokens.py`.
