@@ -46,11 +46,13 @@ only the mandatory bindings are restated here.
 | `format-markdown` | at task close, after all Markdown finalized |
 | `task-tracking-bd` | before the first `bd` command of a session, and when work is planned, started, discovered, or finished, or a session ends |
 
-Skills are managed with skill-manager and listed in `.skills.json`. Their
-content lives outside this repository and is not pinned by it, so the rules
-they carry can change without review here. Skills are authored by the
-repository owner. Adopting a skill from another author changes the trust
-boundary and is a decision to take deliberately.
+Skills are managed with skill-manager and listed in `.skills.json`. The
+repository owner authors, reviews and publishes them; sharing them across
+repositories is intended. Change a skill at its source,
+`output_skills/<skill>/` on branch `fork` of wonderbird/skill-factory,
+through a pull request, not in the installed copy under `~/.skill-manager/`.
+Adopting a skill from another author changes the trust boundary and is a
+decision to take deliberately.
 
 ## Documentation
 
@@ -61,6 +63,19 @@ of a document's edits. Git is the trusted source of this information.
 **Short pull request descriptions**: keep pull request descriptions short
 and succinct. State the problem, the fix and how it was verified; leave out
 what the diff already makes obvious, such as file lists or trivial changes.
+
+**Default branch in upstream docs**: docs carried upstream say "the default
+branch", not `igus-fork`.
+
+## Testing
+
+**One reason to fail**: a fast, isolated test, such as a unit test, fails
+for exactly one reason. A test that is costly to run, e.g. because it starts
+a process, a server, a database or a browser, may check several reasons if
+that saves runs. This covers integration and end-to-end tests. Give each
+assertion a message that names its reason. Delete a test only if it cannot
+fail unless another test fails for the same reason; confirm by breaking the
+guarded code.
 
 ## Common Commands
 
